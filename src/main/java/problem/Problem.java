@@ -3329,7 +3329,9 @@ public final class Problem extends ProblemIMP implements ObserverOnConstruction 
 		}
 		if (condition instanceof ConditionIntvl) {
 			Range r = (Range) condition.rightTerm();
-			return intension(api.and(api.ge(obj, r.start), api.lt(obj, r.stop)));
+			if (((ConditionIntvl) condition).operator == IN)
+				return intension(api.and(api.ge(obj, r.start), api.lt(obj, r.stop)));
+			return intension(api.or(api.lt(obj, r.start), api.ge(obj, r.stop)));
 		}
 		return unimplemented("with  " + condition);
 	}
