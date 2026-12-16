@@ -356,6 +356,10 @@ public abstract class Sum extends ConstraintGlobal implements TagCallCompleteFil
 				return true;
 			}
 
+			public boolean isNotResponsibleOfCurrentConflict(Variable x) {
+				return x.dom.removedLevelOf(0) == -1;
+			}
+
 			// below, experimental
 
 			private short[] bests;
@@ -465,6 +469,10 @@ public abstract class Sum extends ConstraintGlobal implements TagCallCompleteFil
 							return entail();
 					}
 				return true;
+			}
+
+			public boolean isNotResponsibleOfCurrentConflict(Variable x) {
+				return x.dom.removedLevelOf(x.dom.initSize() - 1) == -1;
 			}
 
 			public int giveMostPromisingValueIndexFor(Variable x, boolean anti) {
@@ -956,6 +964,11 @@ public abstract class Sum extends ConstraintGlobal implements TagCallCompleteFil
 				return true;
 			}
 
+			public boolean isNotResponsibleOfCurrentConflict(Variable x) {
+				int pos = positionOf(x);
+				return coeffs[pos] > 0 ? x.dom.removedLevelOf(0) == -1 : x.dom.removedLevelOf(x.dom.initSize() - 1) == -1;
+			}
+
 			// below, experimental
 
 			private short[] bests;
@@ -1057,6 +1070,11 @@ public abstract class Sum extends ConstraintGlobal implements TagCallCompleteFil
 							return entail();
 					}
 				return true;
+			}
+
+			public boolean isNotResponsibleOfCurrentConflict(Variable x) {
+				int pos = positionOf(x);
+				return coeffs[pos] > 0 ? x.dom.removedLevelOf(x.dom.initSize() - 1) == -1 : x.dom.removedLevelOf(0) == -1;
 			}
 
 			public int giveMostPromisingValueIndexFor(Variable x, boolean anti) {

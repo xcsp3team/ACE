@@ -1139,6 +1139,10 @@ public abstract class Constraint implements ObserverOnConstruction, Comparable<C
 		return consistent;
 	}
 
+	public boolean isNotResponsibleOfCurrentConflict(Variable x) {
+		return x.dom.lastRemovedLevel() <= 0;
+	}
+
 	/**
 	 * Returns true if the constraint is AC. IMPORTANT: the control is incomplete. The constraint can be currently ignored, and the test is not performed if the
 	 * number of valid tuples is too large.

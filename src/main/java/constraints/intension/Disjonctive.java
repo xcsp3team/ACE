@@ -47,7 +47,7 @@ public abstract class Disjonctive extends ConstraintSpecific implements TagAC, T
 
 		public DisjonctiveVar(Problem pb, Variable x1, Variable x2, Variable w1, Variable w2) {
 			super(pb, new Variable[] { x1, x2, w1, w2 });
-			Kit.control(w1.dom.firstValue() > 0 && w2.dom.firstValue() > 0); 
+			Kit.control(w1.dom.firstValue() > 0 && w2.dom.firstValue() > 0);
 			this.x1 = x1;
 			this.x2 = x2;
 			this.w1 = w1;
@@ -342,16 +342,16 @@ public abstract class Disjonctive extends ConstraintSpecific implements TagAC, T
 			boolean bx1 = minx1 <= dx2.lastValue(), bx2 = minx2 <= dx1.lastValue();
 			boolean by1 = miny1 <= dy2.lastValue(), by2 = miny2 <= dy1.lastValue();
 
-			if (!bx2 || (dx1.lastValue() + w1 <= dx2.firstValue())) // !bx2 or x1 + w1 <= x2 => z != 1
+			if (!bx2) // || (dx1.lastValue() + w1 <= dx2.firstValue())) // !bx2 or x1 + w1 <= x2 => z != 1
 				if (dz.removeIfPresent(1) == false)
 					return false;
-			if (!bx1 || (dx2.lastValue() + w2 <= dx1.firstValue())) // !bx1 or x2 + w2 <= x1 => z != 0
+			if (!bx1) // || (dx2.lastValue() + w2 <= dx1.firstValue())) // !bx1 or x2 + w2 <= x1 => z != 0
 				if (dz.removeIfPresent(0) == false)
 					return false;
-			if (!by2 || (dy1.lastValue() + h1 <= dy2.firstValue())) // !by2 or y1 + h1 <= y2 => z != 3
+			if (!by2) // || (dy1.lastValue() + h1 <= dy2.firstValue())) // !by2 or y1 + h1 <= y2 => z != 3
 				if (dz.removeIfPresent(3) == false)
 					return false;
-			if (!by1 || (dy2.lastValue() + h2 <= dy1.firstValue())) // !by1 or y2 + h2 <= y1 => z != 2
+			if (!by1) // || (dy2.lastValue() + h2 <= dy1.firstValue())) // !by1 or y2 + h2 <= y1 => z != 2
 				if (dz.removeIfPresent(2) == false)
 					return false;
 			if (dz.size() == 1) {

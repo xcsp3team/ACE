@@ -386,6 +386,13 @@ public abstract class Element extends ConstraintGlobal implements TagAC, TagCall
 				return true;
 			}
 
+			public boolean isNotResponsibleOfCurrentConflict(Variable x) {
+				int pos = positionOf(x);
+				if (x == idom.var() || x == vdom.var())
+					return false;
+				return !idom.containsValue(pos);
+			}
+
 			@Override
 			public boolean controlAC() {
 				control(idom.size() != 1 || list[idom.single()].dom.subsetOf(vdom), () -> "index is singleton and dom(index) is not included in dom(result).");

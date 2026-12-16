@@ -151,6 +151,10 @@ public abstract class Count extends ConstraintGlobal implements TagAC {
 				}
 				return true;
 			}
+			
+			public boolean isNotResponsibleOfCurrentConflict(Variable x) {
+				return x.dom.containsValue(k) == false;
+			}
 		}
 
 		public static final class AtMost1 extends AtMostK {
@@ -210,6 +214,10 @@ public abstract class Count extends ConstraintGlobal implements TagAC {
 					if (dense[i] != p && scp[dense[i]].dom.reduceToValue(value) == false)
 						return false;
 				return entail();
+			}
+
+			public boolean isNotResponsibleOfCurrentConflict(Variable x) {
+				return x.dom.containsValue(k);
 			}
 		}
 
@@ -317,7 +325,7 @@ public abstract class Count extends ConstraintGlobal implements TagAC {
 					int nPossibleOccurrences = nGuaranteedOccurrences + storeSize;
 					if (nPossibleOccurrences < k) // inconsistency detected
 						return x.dom.fail();
-					
+
 					if (nPossibleOccurrences == k) {
 						int toassign = k - nGuaranteedOccurrences;
 						for (int i = futvars.limit; i >= 0 && toassign > 0; i--) { // assign all non singleton domains containing the value
@@ -340,19 +348,19 @@ public abstract class Count extends ConstraintGlobal implements TagAC {
 						}
 						return entail();
 					}
-					
+
 					// below, slightly more efficient but change the course of the heuristic (so difficult to compare)
-					
-//					if (nPossibleOccurrences == k) { // assign all non singleton domains containing the value
-//						for (int i = 0; i < storeSize; i++)
-//							store[i].dom.reduceToValue(value); // no inconsistency possible
-//						return entail();
-//					}
-//					if (nGuaranteedOccurrences == k) { // remove value from all non singleton domains of the store
-//						for (int i = 0; i < storeSize; i++)
-//							store[i].dom.removeValue(value); // no inconsistency possible
-//						return entail();
-//					}
+
+					// if (nPossibleOccurrences == k) { // assign all non singleton domains containing the value
+					// for (int i = 0; i < storeSize; i++)
+					// store[i].dom.reduceToValue(value); // no inconsistency possible
+					// return entail();
+					// }
+					// if (nGuaranteedOccurrences == k) { // remove value from all non singleton domains of the store
+					// for (int i = 0; i < storeSize; i++)
+					// store[i].dom.removeValue(value); // no inconsistency possible
+					// return entail();
+					// }
 					return true;
 				} else {
 					nGuaranteedOccurrences = 0;
@@ -390,6 +398,7 @@ public abstract class Count extends ConstraintGlobal implements TagAC {
 				}
 				return true;
 			}
+
 		}
 
 		public static final class Exactly1 extends ExactlyK {
