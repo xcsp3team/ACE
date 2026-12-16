@@ -3635,7 +3635,8 @@ public final class Problem extends ProblemIMP implements ObserverOnConstruction 
 
 	@Override
 	public final CtrEntity noOverlap(Var[][] origins, int[][] lengths, boolean zeroIgnored) {
-		unimplementedIf(zeroIgnored, "noOverlap");  // if >=2D, zeroIgnored must be false (current decision that may evolve)
+		unimplementedIf(zeroIgnored && Stream.of(lengths).anyMatch(t -> IntStream.of(t).anyMatch(v -> v == 0)), "noOverlap");
+		// if >=2D and a length can be 0, zeroIgnored must be false (current decision that may evolve)
 		unimplementedIf(origins[0].length != 2, "noOverlap " + Utilities.join(origins));
 
 		OptionsGlobal options = head.control.global;
@@ -3685,7 +3686,8 @@ public final class Problem extends ProblemIMP implements ObserverOnConstruction 
 
 	@Override
 	public final CtrEntity noOverlap(Var[][] origins, Var[][] lengths, boolean zeroIgnored) {
-		unimplementedIf(zeroIgnored, "noOverlap");  // if >=2D, zeroIgnored must be false (current decision that may evolve)
+		unimplementedIf(zeroIgnored && Stream.of(lengths).flatMap(Stream::of).anyMatch(x -> ((Variable) x).dom.containsValue(0)), "noOverlap");
+		// if >=2D and a length can be 0, zeroIgnored must be false (current decision that may evolve)
 		unimplementedIf(origins[0].length != 2 && origins[0].length != 3, "noOverlap " + Utilities.join(origins));
 
 		OptionsGlobal options = head.control.global;
@@ -3744,7 +3746,9 @@ public final class Problem extends ProblemIMP implements ObserverOnConstruction 
 	}
 
 	public final CtrEntity noOverlap(Var[] xs, Var[] ys, Var[] lx, int[] ly, boolean zeroIgnored) {
-		unimplementedIf(zeroIgnored, "noOverlap");  // if >=2D, zeroIgnored must be false (current decision that may evolve)
+		unimplementedIf(zeroIgnored && (Stream.of(lx).anyMatch(x -> ((Variable) x).dom.containsValue(0)) || IntStream.of(ly).anyMatch(v -> v == 0)),
+				"noOverlap");
+		// if >=2D and a length can be 0, zeroIgnored must be false (current decision that may evolve)
 
 		OptionsGlobal options = head.control.global;
 		Variable[] auxVarCsts = options.noOverlap2 == DEFAULT ? IntStream.of(ly).mapToObj(h -> auxVar(new int[] { h })).toArray(Variable[]::new) : null;
